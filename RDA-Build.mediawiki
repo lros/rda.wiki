@@ -101,7 +101,12 @@ build.mk figures out RDA_TOP and includes build/project.mk.
 
 Then it runs rdainfo.py --host 
 to determine the build host, if necessary.
-It includes build/host_''hostname''.mk.
+By "build host", I generally mean the operating system --
+not the specific computer!
+In my current project, the possible hosts are "osx" and "linux".
+One might treat different versions of an OS as different,
+if that had a bearing on building the software.
+Anyway, build.mk then includes build/host_''hostname''.mk.
 
 Finally, if it needs to set TARGET and/or CONFIG and re-invoke Make,
 it does so.
