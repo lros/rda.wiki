@@ -3,12 +3,13 @@ with the following goals, features, etc.:
 * Fill-in-the-blanks makefiles for the typical cases.
 * Uses Gnu Make's built-in rules and variables as much as possible (except LOADLIBES which was obsoleted by LDLIBS about 30 years ago).
 * Multiple build hosts and multiple targets.
-** A target could be the "same" application compiled for a different platform, or it could be a variant of the application for the same platform.
+** A target could be the same application compiled for a different platform, or it could be a variant of the application for the same platform.
 ** Assumes each build host type can build for a subset of the targets.
 * Multiple build configurations, typically debug and release.
 * Each directory produces one library or executable.
+* Builds of different targets and/or configurations can exist side-by-side in the same sandbox.
 * Include files are not copied anywhere.
-* Python 3 is available.
+* Python 3 is available.  (It's easy to avoid this if you want.)
 
 I would expect other people to scavenge ideas from here
 or copy the Makefiles and modify them.
