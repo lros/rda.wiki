@@ -27,12 +27,35 @@ have no prefix or suffix, e.g. SOURCES.
 
 == An RDA Build Makefile ==
 
-At the top of your Makefile you have to include build.mk,
+The first thing you put in your Makefile is the list of source
+code files to be compiled, like this:
+ # This is an RDA Makefile
+ SOURCES := foo.c \
+         bar.cc \
+         baz.m
+
+You may mix various different extensions together, as above.
+Currently RDA knows about .c, .cc, .cpp, .m, and .mm source files.
+(.m is Objective-C and .mm is Objective-C++.)
+
+If your directory has subdirectories containing source code for other modules,
+you define SUBDIRS as the list of subdirectories to be built when this directory
+is built.
+ SUBDIRS := sub1 sub2
+
+You may define MODULE.
+If you do not, it defaults to the name of the directory
+containing your Makefile.
+ MODULE := MyModule
+The module name is used as the name of the library or executable
+that this Makefile builds.
+
+After you've defined your variables,
+you have to include build.mk,
 which is located in the root directory of a sandbox
 (which hereafter I call the "top").
 One way is to know the number of parent directories you need to back up,
 for example
- # This is an RDA Makefile
  include ../../build.mk
 It turns out build.mk needs to figure out where the top is.
 You can save it the trouble by setting the variable RDA_TOP,
@@ -47,14 +70,17 @@ but never found it useful since.)
 You can also obtain the absolute pathname of the top with
 the RDA utility rdainfo.py --top.
 
-Your Makefile defines
-* SOURCES - the list of source files; extensions are .c .cpp, .cc, .m, .mm
-* MODULE - name used for the resulting library or executable.  Defaults to the name of the directory.
-* SUBDIRS - list of subdirectories to recur into first.
-* One of the following dependencies (without a rule):
-** all: $(RDA_LIB_STATIC)
-** all: $(RDA_LIB_DYNAMIC)
-** all: $(RDA_EXEC)
+Finally, create the dependency for the type of module:
+library (static or dynamic), or executable.
+ # Put just ONE of the following three lines in your RDA Makefile:
+ all: $(RDA_LIB_STATIC)
+ all: $(RDA_LIB_DYNAMIC)
+ all: $(RDA_EXEC)
+If you want both static and dynamic libraries,
+it probably works to simply do
+ # Not tested, probably works:
+ all: $(RDA_LIB_STATIC) $(RDA_LIB_DYNAMIC)
+
 Here's a [[Catalog of Makefile Variables]] you might want to set.
 
 == Invoking RDA Build ==
