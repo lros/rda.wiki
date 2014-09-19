@@ -1,4 +1,8 @@
-This is a build system based on Gnu Make,
+This is a build system for multiplatform applications.
+
+== Introduction ==
+
+RDA Build is a build system based on Gnu Make,
 with the following goals, features, etc.:
 * Fill-in-the-blanks makefiles for the typical cases.
 * Uses Gnu Make's built-in rules and variables as much as possible (except LOADLIBES which was obsoleted by LDLIBS about 30 years ago).
@@ -7,15 +11,25 @@ with the following goals, features, etc.:
 ** Assumes each build host type can build for a subset of the targets.
 * Multiple build configurations, typically debug and release.
 * Each directory produces one library or executable.
+** (A directory may also build some test programs.)
 * Builds of different targets and/or configurations can exist side-by-side in the same sandbox.
 * Include files are not copied anywhere.
-* Python 3 is available.  (It's easy to avoid this if you want.)
+* Requires Python 3.  (It's easy to avoid this if you want.)
 
-I would expect other people to scavenge ideas from here
+I would expect other people either to scavenge ideas from here
 or copy the Makefiles and modify them.
+This stuff doesn't really package well.
 There is no provision for independent projects to share the Makefiles.
+(I've done it by creating a bunch of symlinks.)
 
-== Conventions ==
+RDA Build has two kinds of users.
+One user focuses on the application and only works with the Makefiles
+in individual directories.
+The other user tailors RDA Build for the project.
+The following documentation is primarily intended for the first kind of user.
+
+=== Conventions ===
+
 Make variables that are internal to RDA Build begin with an underscore.
 Don't use or set them.  Pretend they don't exist.
 
@@ -24,6 +38,7 @@ Environment variables that are used by RDA Build start with RDA_.
 
 The commonly used variables that you set in your Makefile
 have no prefix or suffix, e.g. SOURCES.
+The variables used by GNU Make have no prefix or suffix either.
 
 == An RDA Build Makefile ==
 
@@ -49,6 +64,18 @@ containing your Makefile.
  MODULE := MyModule
 The module name is used as the name of the library or executable
 that this Makefile builds.
+
+Next, list the source files for any test programs.
+These should not be listed in SOURCES.
+Each test program is linked with the object files
+from all the files in SOURCES, although the linker
+will skip any that aren't needed.
+Completed test programs are placed in the current directory
+with base name of the source file followed by -''TARGET''-''CONFIG''.
+For example, if you set
+ TESTS := t1.cpp t2.cpp
+and build for the target "linux" and configuration "debug",
+it will produce t1-linux-debug and t2-linux-debug in the current directory.
 
 After you've defined your variables,
 you have to include build.mk,
