@@ -107,6 +107,8 @@ If you want both static and dynamic libraries,
 it probably works to simply do
  # Not tested, probably works:
  all: $(RDA_LIB_STATIC) $(RDA_LIB_DYNAMIC)
+You may have a module of nothing but test programs.
+In that case, don't make the 'all' target depend on anything -- don't bother to mention it.
 
 Here's a [[Catalog of Makefile Variables]] you might want to set.
 
