@@ -7,3 +7,4 @@ RDA is a bag of software infrastructure features
 that I'm experimenting with or fleshing out.
 
 * [[RDA Build]]
+* [[Python Socket Console]]
