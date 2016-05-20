@@ -21,6 +21,36 @@ top level data, classes, and functions!
 
 ## Threading
 
+I usually design I/O such that a thread reads data and feeds it to the consumer of the data.
+The consumption may be done on the read thread or the data may be handed off.
+I started this using that approach.
+
+Then I took a harder look at the Python standard library `code` module.
+That's the one with the InteractiveConsole class and related.
+These classes and functions are all designed for the console to be in control,
+and to call out to a blocking read.  Woops.
+
+Well, one of my minor pet peeves is multithreaded code that doesn't clean up and end well.
+With the console the way it is, can we get this code to quit reasonably?
+The answer is "yes".
+We have control of the read, so we can get it to return with the end of file condition
+when we want to quit.
+
+I spent some time puzzling over whether to go to extra trouble to support
+multiple simultaneous socket consoles.
+I could only come up with a weak use case.
+However the `code` module forces me into a thread per console.
+That makes it easy to push the decision outside this module.
+
+The entry point to this module uses its calling thread to listen for connections.
+(It's trivial for the caller to spawn a thread to make the call if desired.)
+An argument to to the entry point tells this module whether to use the same
+thread to service its connection or to spawn a thread and keep listening.
+The implementation is simple and pushes the decision out
+to the user of this module.
+
+# Mostly Obsolete Design Discussion
+
 There are several different threading patterns one might use for this.
 1  Spawn a thread for each console.  Use an additional thread to listen for connections.
 1  Use a single thread (and select()) to listen for connections and service all consoles.
