@@ -1,6 +1,11 @@
 The Python Socket Console allows you to telnet into a running Python application and get a Python prompt.
 With this you can inspect data and make calls - it's a tremendous debug and test tool.
 
+I've worked with this pattern on several projects with several languages.
+I've found it to be more useful overall than gdb, although it's best to have both.
+
+Note, this is currently in progress and is not yet usable.
+
 # Brief Usage
 
 You have some sort of application written in Python that runs for a significant amount of time.
